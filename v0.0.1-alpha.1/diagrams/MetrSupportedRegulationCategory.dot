@@ -1,0 +1,32 @@
+// Diagram for MetrSupportedRegulationCategory
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=11]
+	{
+		rank=source
+		MetrThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrThing</TD></TR></TABLE>> URL="../MetrThing" margin=0]
+	}
+	MetrSupportedRegulationCategory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrSupportedRegulationCategory</TD></TR><TR><TD ALIGN="LEFT">supportedRegulationCategory [1..*]</TD></TR><TR><TD ALIGN="LEFT">supportedVehicleCategory [1..*]</TD></TR></TABLE>> URL="../MetrSupportedRegulationCategory" margin=0]
+	{
+		rank=max
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		"its-communications_CyberLocation" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-communications:CyberLocation</TD></TR></TABLE>> URL="https://w3id.org/itsdata/communications/v1/CyberLocation" margin=0]
+		"its-regulation_RegulationCode" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-regulation:RegulationCode</TD></TR></TABLE>> URL="https://w3id.org/itsdata/regulation/v1/RegulationCode" margin=0]
+		"its-vehicle_VehicleTypeCode" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-vehicle:VehicleTypeCode</TD></TR></TABLE>> URL="https://w3id.org/itsdata/vehicle/v1/VehicleTypeCode" margin=0]
+	}
+	MetrSupportedRegulationCategory -> MetrThing [arrowhead=onormal style=solid]
+	MetrSupportedRegulationCategory -> Invis [style=invis]
+	Invis -> "its-communications_CyberLocation" [style=invis]
+	"its-communications_CyberLocation" -> "its-regulation_RegulationCode" [style=invis]
+	"its-regulation_RegulationCode" -> "its-vehicle_VehicleTypeCode" [style=invis]
+	"its-regulation_RegulationCode" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-regulation:RegulationCode</TD></TR></TABLE>> URL="https://w3id.org/itsdata/regulation/v1/RegulationCode" margin=0]
+	MetrSupportedRegulationCategory -> "its-regulation_RegulationCode" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">availableRegulationCategory</TD></TR><TR><TD ALIGN="CENTER">1..*</TD></TR></TABLE>> arrowhead=normal style=solid]
+	"its-vehicle_VehicleTypeCode" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-vehicle:VehicleTypeCode</TD></TR></TABLE>> URL="https://w3id.org/itsdata/vehicle/v1/VehicleTypeCode" margin=0]
+	MetrSupportedRegulationCategory -> "its-vehicle_VehicleTypeCode" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">applicableVehicleType</TD></TR><TR><TD ALIGN="CENTER">1..*</TD></TR></TABLE>> arrowhead=normal style=solid]
+	"its-communications_CyberLocation" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-communications:CyberLocation</TD></TR></TABLE>> URL="https://w3id.org/itsdata/communications/v1/CyberLocation" margin=0]
+	MetrSupportedRegulationCategory -> "its-communications_CyberLocation" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">cyberLocation</TD></TR><TR><TD ALIGN="CENTER">1..*</TD></TR></TABLE>> arrowhead=normal style=solid]
+}

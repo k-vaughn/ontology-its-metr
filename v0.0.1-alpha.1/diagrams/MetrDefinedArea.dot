@@ -1,0 +1,27 @@
+// Diagram for MetrDefinedArea
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=11]
+	{
+		rank=source
+		"its-location_AreaFeature" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-location:AreaFeature</TD></TR></TABLE>> URL="https://w3id.org/itsdata/location/v1/AreaFeature" margin=0]
+		MetrThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrThing</TD></TR></TABLE>> URL="../MetrThing" margin=0]
+	}
+	MetrDefinedArea [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrDefinedArea</TD></TR></TABLE>> URL="../MetrDefinedArea" margin=0]
+	{
+		rank=max
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		MetrSupportedRegulationCategory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrSupportedRegulationCategory</TD></TR></TABLE>> URL="../MetrSupportedRegulationCategory" margin=0]
+	}
+	MetrDefinedArea -> "its-location_AreaFeature" [arrowhead=onormal style=solid]
+	MetrDefinedArea -> MetrThing [arrowhead=onormal style=solid]
+	MetrDefinedArea -> Invis [style=invis]
+	Invis -> MetrSupportedRegulationCategory [style=invis]
+	MetrSupportedRegulationCategory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrSupportedRegulationCategory</TD></TR></TABLE>> URL="../MetrSupportedRegulationCategory" margin=0]
+	MetrDefinedArea -> MetrSupportedRegulationCategory [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">supportedPreAnnouncedRegulation</TD></TR></TABLE>> arrowhead=normal style=solid]
+	MetrDefinedArea -> MetrSupportedRegulationCategory [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">supportedEmergentRegulation</TD></TR></TABLE>> arrowhead=normal style=solid]
+}
